@@ -21,6 +21,7 @@ pub mod history_source;
 mod install;
 
 pub use cmd::adjustment_brush_cmds;
+pub use cmd::ai_fill_cmds;
 pub use cmd::brush_cmds;
 pub use cmd::brush_key_cmds;
 pub use cmd::eraser_cmds;

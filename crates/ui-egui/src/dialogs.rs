@@ -119,6 +119,7 @@ pub(crate) mod params {
     /// Every family of parameter dialogs, first match wins; the generic filter family owns what is left.
     pub(crate) const PARAM_FAMILIES: &[ParamFamily] = &[
         ParamFamily { check: Some(fill_ui::check), ..ParamFamily::new(fill_ui::owns, fill_ui::run) },
+        ParamFamily { check: Some(super::ai_fill_ui::check), ..ParamFamily::new(super::ai_fill_ui::owns, super::ai_fill_ui::run) },
         ParamFamily { check: Some(fill_ui::check), footer: Some(fill_script_ui::footer), ..ParamFamily::new(fill_script_ui::owns, fill_script_ui::run) },
         ParamFamily { check: Some(stroke_ui::check), ..ParamFamily::new(stroke_ui::owns, stroke_ui::run) },
         ParamFamily {
@@ -889,6 +890,7 @@ pub(crate) mod fade_opacity;
 pub mod file_forms;
 pub mod file_ui;
 pub mod fill_script_ui;
+pub mod ai_fill_ui;
 pub mod fill_ui;
 pub mod filter_dialog;
 pub(super) mod filter_preview_ui;

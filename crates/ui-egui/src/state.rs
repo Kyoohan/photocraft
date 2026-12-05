@@ -71,6 +71,8 @@ pub enum TaskBarContext {
     Text { doc: u64, layer: u64 },
     /// The image layer Quick Actions bar for one pixel layer or smart object.
     Image { doc: u64, layer: u64 },
+    /// The selection contextual task bar (AI Fill) for an active selection.
+    Selection { doc: u64 },
     /// The Adjustment Brush's bar for one document (#17621).
     AdjustmentBrush { doc: u64 },
 }
@@ -409,6 +411,9 @@ pub struct UiState {
     /// What the contextual task bar was last shown for (#16758).
     #[serde(skip)]
     pub task_bar_track: TaskBarTrack,
+    /// Inline prompt text typed in the Selection Contextual Task Bar / AI Fill dialog.
+    #[serde(skip)]
+    pub ai_fill_prompt: String,
     /// Artboard tool (see `artboard_tool`).
     pub artboard_tool: crate::artboard_tool::ArtboardToolUi,
     /// Modifier Keys panel, custom pixel aspect ratios, workspace dialogs (see `workspace_ui`).
@@ -581,6 +586,7 @@ impl Default for UiState {
             frame_tool: Default::default(),
             task_bar_shown: None,
             task_bar_track: TaskBarTrack::default(),
+            ai_fill_prompt: String::new(),
             artboard_tool: Default::default(),
             shell: Default::default(),
             layer_filter: LayerFilter::default(),

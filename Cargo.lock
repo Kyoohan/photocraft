@@ -6866,7 +6866,9 @@ dependencies = [
 name = "photocraft-engine-paint"
 version = "0.23.1"
 dependencies = [
+ "base64 0.23.1",
  "craft-cms",
+ "craft-image-codecs",
  "photocraft-algo",
  "photocraft-color",
  "photocraft-compose",
@@ -6879,6 +6881,7 @@ dependencies = [
  "rayon",
  "serde",
  "serde_json",
+ "ureq",
 ]
 
 [[package]]

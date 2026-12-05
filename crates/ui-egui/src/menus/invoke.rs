@@ -615,6 +615,13 @@ pub(crate) fn invoke_unguarded(app: &mut PhotocraftApp, ctx: &egui::Context, id:
             }
             Ok(dialog_reply(crate::fill_ui::open(app)))
         }
+        // Edit › AI Fill… from the menu or context menu: the AI Fill dialog (with params: the engine).
+        crate::ai_fill_ui::COMMAND if params.as_object().is_none_or(|o| o.is_empty()) => {
+            if let Some(why) = app.session.disabled_reason(id) {
+                return Err(why);
+            }
+            Ok(dialog_reply(crate::ai_fill_ui::open(app)))
+        }
         // Photoshop's workspace (select_mask_ui); `distort_ui::menu` routes it first.
         "select.selectAndMask" => {
             crate::select_mask_ui::open(app).map(|_| json!({"selectAndMask": crate::distort_ui::workspace_fields(app, "select.selectAndMask")}))

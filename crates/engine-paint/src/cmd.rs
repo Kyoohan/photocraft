@@ -11,6 +11,7 @@ pub mod adjustment_brush_cmds;
 mod adjustment_brush_cmds_tests;
 #[cfg(test)]
 mod adjustment_brush_new_kinds_tests;
+pub mod ai_fill_cmds;
 pub mod brush_cmds;
 pub mod brush_key_cmds;
 pub mod eraser_cmds;

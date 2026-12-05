@@ -12,6 +12,7 @@ use crate::{Result, Session};
 /// (`crates/engine/src/install/command_ids.txt`).
 const TABLES: &[Table] = &[
     ("paint::edit_menu", crate::cmd::table::paint::edit_menu::specs),
+    ("ai_fill_cmds", crate::ai_fill_cmds::specs),
     ("paint::stroke", crate::cmd::table::paint::stroke::specs),
     ("brush_cmds", crate::brush_cmds::specs),
     ("eraser_cmds", crate::eraser_cmds::specs),

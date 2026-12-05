@@ -725,6 +725,7 @@ pub const SELECTION_MENU: &[Row] = selection_menu![
     Some(("Fill…", "edit.fill")),
     Some(("Stroke…", "edit.stroke")),
     Some(("Content-Aware Fill…", "edit.contentAwareFill")),
+    Some(("AI Fill…", "edit.aiFill")),
 ];
 
 /// The selection tools' context menu with nothing selected: making a selection.
@@ -860,6 +861,7 @@ pub const MEASURED_SELECTION_MENU: &[Row] = selection_menu![
     Some(("Fill…", "edit.fill")),
     Some(("Stroke…", "edit.stroke")),
     Some(("Content-Aware Fill…", "edit.contentAwareFill")),
+    Some(("AI Fill…", "edit.aiFill")),
     Some(("Delete and Fill Selection", "edit.deleteAndFillSelection")),
 ];
 

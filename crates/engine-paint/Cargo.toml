@@ -13,6 +13,7 @@ workspace = true
 photocraft-engine-core = { workspace = true }
 craft-cms = { workspace = true }
 photocraft-algo = { workspace = true }
+photocraft-codecs = { workspace = true }
 photocraft-color = { workspace = true }
 photocraft-compose = { workspace = true }
 photocraft-doc = { workspace = true }
@@ -20,9 +21,13 @@ photocraft-geom = { workspace = true }
 photocraft-io = { workspace = true }
 photocraft-paint = { workspace = true }
 photocraft-raster = { workspace = true }
+base64 = "0.23"
 rayon = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ureq = { version = "3.5", default-features = false, features = ["rustls", "platform-verifier"] }
 
 # Core's allocation failpoints, which the brush and fill tests arm.
 [dev-dependencies]
